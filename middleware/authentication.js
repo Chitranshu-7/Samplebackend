@@ -17,7 +17,7 @@ export const Authentication = (req, res, next) => {
     }
 
     // 🔹 Verify token
-    const decoded = jwt.verify(token, "Chitranshu@10");
+    const decoded = jwt.verify(token, "Chitranshu");
 
     // 🔹 Attach user data to request
     req.user = decoded; // { userId, role, iat, exp }
