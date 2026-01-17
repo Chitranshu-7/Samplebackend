@@ -5,6 +5,7 @@ import { connectToDatabase } from "./model/db.js";
 import userRoute from "./routes/user.route.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
+import cookieParser from "cookie-parser";
 
 // Middleware to parse JSON bodies
 app.use(express.json());
@@ -22,6 +23,8 @@ connectToDatabase(); // Connect to MongoDB
 // Set up Express app
 
 app.use(cors());
+app.use(cookieParser());
+
 
 app.use('/api/users', userRoute);
 
